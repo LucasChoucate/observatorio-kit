@@ -52,6 +52,10 @@ const CASAS_POR_UNIDADE = {
   'km²': 2,
   'moradores/domicílio': 1,
   R$: 2,
+  MWh: 0,
+  'unidades consumidoras': 0,
+  'kWh/mês': 2,
+  'pontos (0–100)': 1,
 };
 
 /** Unidades que já aparecem dentro do valor formatado (%, R$) e não precisam de rótulo à parte. */
