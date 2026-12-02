@@ -1,6 +1,6 @@
 # Progresso do projeto
 
-> **Etapa atual: D** (não iniciada; responsável: Rafael Cezimbra)
+> **Etapa atual: E** (não iniciada; responsável: Icaro Yan)
 
 Este arquivo é a memória compartilhada da equipe. A IA de cada integrante lê este arquivo para saber onde o projeto está e o atualiza ao terminar a etapa. Não apague registros de etapas anteriores.
 
@@ -10,8 +10,8 @@ Este arquivo é a memória compartilhada da equipe. A IA de cada integrante lê 
 |---|---|---|---|---|---|---|
 | A | Fundação + demografia (Tela 1) | Lucas Choucate (@LucasChoucate) | concluída | `feature/etapa-a-fundacao` | [#1](https://github.com/LucasChoucate/observatorio-kit/pull/1) | 2026-11-20 |
 | B | Renda, escolaridade, habitação (Tela 2) | Yasmin Queiroz (@yasminqjs) | concluída | `feature/etapa-b-renda-habitacao` | [#9](https://github.com/LucasChoucate/observatorio-kit/pull/9) | 2026-11-22 |
-| C | Infraestrutura urbana + mapa (Tela 3) | Ramon Papes (@RamonPapes) | concluída | `feature/etapa-c-mapa-urbano` | | 2026-11-27 |
-| D | Energia (Tela 4) | Rafael Cezimbra (@rafacezimbra) | não iniciada | `feature/etapa-d-energia` | | |
+| C | Infraestrutura urbana + mapa (Tela 3) | Ramon Papes (@RamonPapes) | concluída | `feature/etapa-c-mapa-urbano` | [#10](https://github.com/LucasChoucate/observatorio-kit/pull/10) | 2026-11-27 |
+| D | Energia (Tela 4) | Rafael Cezimbra (@rafacezimbra) | concluída | `feature/etapa-d-energia` | | 2026-11-29 |
 | E | IPEA, metodologia, IEVS, fechamento (Tela 5) | Icaro Yan (@icaro-cimatec) | não iniciada | `feature/etapa-e-metodologia-final` | | |
 
 Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída com pendências`.
@@ -30,6 +30,11 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 | 5 | Tela 2 (Comparativo) | Barras agrupadas: panorama comparativo de taxas percentuais (educação e saneamento) | B |
 | 6 | Tela 3 (Mapa) | Mapa coroplético com limites oficiais do IBGE, 10 camadas (entorno por setor censitário; habitação e rendimento por bairro), legenda, popup e tabela | C |
 | 7 | Tela 3 (Mapa) | Barras agrupadas: infraestrutura do entorno dos bairros com Salvador como referência | C |
+| 8 | Tela 4 (Energia) | Linha: evolução do consumo residencial anual de energia elétrica na Bahia (2011–2025, MWh) | D |
+| 9 | Tela 4 (Energia) | Linha: evolução das unidades consumidoras residenciais na Bahia em dezembro (2011–2025) | D |
+| 10 | Tela 4 (Energia) | Linhas: consumo médio residencial mensal na Bahia vs. Brasil como referência (2011–2025, kWh/mês) | D |
+| 11 | Tela 4 (Energia) | Linha: participação da subclasse Residencial Baixa Renda (Tarifa Social) na Bahia (2011–2025, %) | D |
+| 12 | Tela 4 (Energia) | Barras agrupadas: proxies sintéticos de risco socioenergético por bairro com Salvador como referência | D |
 
 ---
 
@@ -239,25 +244,47 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 ## Etapa D
 
 ### Critérios de aceite
-- [ ] Revisão do PR da etapa C feita
-- [ ] `etl/d_energia_epe.py` com série histórica de consumo e consumidores residenciais da Bahia
-- [ ] Dados da EPE gravados somente no território Bahia (ou outros territórios reais), nunca nos bairros
-- [ ] Verificação de dados de energia do IBGE por bairro (carregados ou indisponibilidade documentada)
-- [ ] 2 ou 3 indicadores proxy socioenergéticos com fórmula, justificativa e limitações
-- [ ] `docs/qualidade/d_energia_epe.md` gerado
-- [ ] Tela 4 separando visualmente contexto estadual e indicadores locais
-- [ ] Pelo menos 2 visualizações na Tela 4
-- [ ] `lint`, `test` e `build` sem erro
-- [ ] Catálogo atualizado
-- [ ] `docs/relatorio/05`, `06` e `07` escritos
-- [ ] PR aberto para `develop`
+- [x] Revisão do PR da etapa C feita (PR #10 renomeado na convenção, aprovado e mesclado na `develop` com *merge commit*)
+- [x] `etl/d_energia_epe.py` com série histórica de consumo e consumidores residenciais da Bahia (15 anos completos, 2011–2025, conferidos com as Tabelas 4.17 e 3.62 do Anuário da EPE)
+- [x] Dados da EPE gravados somente no território Bahia (ou outros territórios reais), nunca nos bairros (`Bahia` `29` e `Brasil` `1` como referência nacional; validado com `tipos_permitidos={'estado', 'pais'}`)
+- [x] Verificação de dados de energia do IBGE por bairro (carregados ou indisponibilidade documentada) (indisponibilidade confirmada nas 6 abas do dicionário oficial do Censo 2022 e na API SIDRA `pesquisa=CD`, documentada no catálogo e na Tela 4)
+- [x] 2 ou 3 indicadores proxy socioenergéticos com fórmula, justificativa e limitações (3 proxies em `etl/d_socioenergetico.py`: `sen_renda_mediana_por_morador_rs`, `sen_pressao_termodemografica_pts` e `sen_restricao_acesso_servicos_pts`)
+- [x] `docs/qualidade/d_energia_epe.md` gerado (aprovado, sem falhas; também gerado `docs/qualidade/d_socioenergetico.md`)
+- [x] Tela 4 separando visualmente contexto estadual e indicadores locais (container âmbar com selo `"Dado estadual — não se refere aos bairros"` vs. seção local esmeralda/pedra com avisos metodológicos de proxy)
+- [x] Pelo menos 2 visualizações na Tela 4 (5 visualizações funcionais: 4 gráficos de linha estaduais + 1 gráfico de barras agrupadas dos proxies locais)
+- [x] `lint`, `test` e `build` sem erro (92 testes passando em 13 arquivos no Vitest)
+- [x] Catálogo atualizado (5 indicadores `ene_*`, 3 proxies `sen_*` e 4 itens investigados e não disponíveis na escala de bairro)
+- [x] `docs/relatorio/05`, `06` e `07` escritos (`05-riscos-energeticos.md`, `06-contexto-bahia.md` e `07-dados-necessarios.md`)
+- [x] PR aberto para `develop`
 
 ### Registro de passagem
 - **O que foi feito:**
+  - Revisão técnica do PR #10 (Etapa C), padronização do título e merge na `develop` preservando histórico (*merge commit*).
+  - `etl/d_energia_epe.py`: processa a base aberta `Dados brutos.xlsx` do Anuário Estatístico de Energia Elétrica da EPE (acesso em 2026-11-29, série 2011–2025) e confere os resultados contra o `anuario-workbook.xlsx` (Tabelas 4.17 e 3.62, diferença máxima de 0,004 GWh, 0 UCs e 0,0000 kWh/mês). Gera 75 observações para 5 indicadores: `ene_consumo_residencial_ba` (MWh, observado), `ene_consumidores_residenciais_ba` (UCs em dezembro, observado), `ene_consumo_medio_residencial_ba` (kWh/mês, derivado), `ene_baixa_renda_residencial_ba_pct` (%, derivado — subclasse Tarifa Social) no território `Bahia` (`29`), e `ene_consumo_medio_residencial_br` (kWh/mês, derivado) em `Brasil` (`1`).
+  - Investigação de energia domiciliar no Censo 2022 (IBGE): auditadas as 6 abas de `dicionario_de_dados_agregados_por_setores_censitarios_20261113.xlsx` e a API SIDRA (`pesquisa=CD`). Ao contrário do Censo 2010, o Censo 2022 não investigou nem publicou variável de existência ou origem de energia elétrica nos domicílios por bairro; indisponibilidade documentada em `docs/catalogo/CATALOGO.md` e em `data/raw/README.md`.
+  - `etl/d_socioenergetico.py`: calcula 3 indicadores `proxy` (`dimensao = 'socioenergetica'`) exclusivamente sobre os agregados locais de 2022 das etapas A, B e C para os dois bairros e Salvador (9 observações): `sen_renda_mediana_por_morador_rs` (`R$`), `sen_pressao_termodemografica_pts` (`pontos (0–100)`) e `sen_restricao_acesso_servicos_pts` (`pontos (0–100)`).
+  - Carga dupla no Supabase executada nos dois scripts sem duplicar registros: o banco passou de 1.276 para **1.360 observações** e **32 indicadores** (mantidos os 177 territórios). Confirmado que a chave pública `anon` lê as 75 linhas energéticas e as 9 socioenergéticas na `vw_observacoes` e é bloqueada pelo RLS ao tentar inserir.
+  - Frontend: componente reutilizável `GraficoLinha.jsx` (com legenda, tooltip e tabela acessível), utilitários `montarSerieTemporal` e `resumirSerieTemporal` em `utils/series.js`, suporte às novas unidades em `utils/formatar.js`, implementação completa e responsiva da Tela 4 (`pages/Energia.jsx`), inclusão da dimensão `socioenergetica` nos filtros da Tela 2 (`pages/Comparativo.jsx`, mantendo `energetica` estadual restrita à Tela 4) e registro do integrante em `lib/equipe.js` e `README.md`. Suíte ampliada de 83 para **92 testes** no Vitest.
+  - Documentação: atualização de `docs/catalogo/CATALOGO.md` e elaboração de `docs/relatorio/05-riscos-energeticos.md`, `06-contexto-bahia.md` e `07-dados-necessarios.md`.
 - **Decisões tomadas:**
+  - `ene_consumidores_residenciais_ba` adota a posição de dezembro de cada ano (critério oficial das Tabelas 3.44 e 4.17 do Anuário da EPE), registrando a média mensal do ano no campo `nota`.
+  - `ene_consumo_medio_residencial_ba` (e `_br`) divide o consumo médio mensal em kWh pela média mensal de unidades consumidoras nos 12 meses do ano, reproduzindo exatamente a metodologia da Tabela 3.62 do Anuário da EPE.
+  - Foi incluído `ene_baixa_renda_residencial_ba_pct` a partir da subclasse oficial `Baixa Renda` em `Dados brutos.xlsx` da EPE por contextualizar diretamente o alcance estadual da Tarifa Social (32,86% das UCs residenciais da Bahia em 2025), sempre na escala estadual.
+  - Nenhum dado estadual da EPE foi combinado com dados dos bairros nos proxies `sen_*` para evitar falácia ecológica. Os dois proxies multidimensionais usam unidade `pontos (0–100)` (média simples de percentuais censitários locais) para deixar transparente que não representam percentual conjunto de domicílios.
+  - O código `sen_ievs` foi preservado livre para o índice exploratório opcional da Etapa E.
 - **Pendências / problemas conhecidos:**
+  - Nenhuma pendência bloqueante da Etapa D. Permanece apenas o ajuste estético já apontado na Etapa C (primeiro rótulo inclinado do eixo X em `GraficoBarras` no celular), previsto para a revisão geral da Etapa E.
+  - Na tabela `equipe.js` (rodapé do site), os nomes das etapas B e C ainda estão em branco (não foram alterados aqui para não editar escopo de outras etapas sem necessidade; a Etapa E pode consolidar os 5 nomes na revisão final).
 - **O que a etapa E precisa saber:**
+  - O banco já conta com **32 indicadores** e **1.360 observações** (`vw_observacoes` ultrapassa o limite padrão de 1.000 linhas do PostgREST; continue sempre filtrando `buscarObservacoes` por `dimensao`, `indicadores` ou `tiposTerritorio`).
+  - Na Tela 5 (`Metodologia.jsx`), as tabelas `indicadores` (32 registros, todos com `metodologia` e `limitacoes` preenchidos) e `fontes` (`data_acesso` de `EPE_ANUARIO` atualizada para `2026-11-29`) já estão prontas para leitura dinâmica via `buscarIndicadores()` e `buscarFontes()`. Para listar anos e escalas reais por indicador na Tela 5 sem esbarrar no limite de 1.000 linhas da `vw_observacoes` (por causa dos 172 setores da dimensão `urbana`), consulte por dimensão ou filtre `tiposTerritorio` / agrupe adequadamente.
+  - Para o IEVS exploratório opcional (`etl/e_ievs.py`, código `sen_ievs`), os insumos de renda, habitação e entorno já estão em `data/processed/b_renda_habitacao.csv` e `c_urbano.csv` (e no banco). Lembre que `Comparativo.jsx` já exibe automaticamente qualquer indicador com `dimensao = 'socioenergetica'` nos bairros.
+  - Ao carregar o IVS do IPEA (`etl/e_ipea_ivs.py`), verifique a escala e o ano reais (ex.: município ou UDH, Censo 2010) e nunca grave dado de UDH ou município como `bairro` sem correspondência oficial exata; se criar tipo novo de território para UDH, será preciso nova migration `003_...sql` ajustando o `check` de `territorios.tipo`.
 - **Como testar:**
+  1. `cd web && npm run lint && npm run format:check && npm test && npm run build` (92 testes passando).
+  2. Com `data/raw/Dados brutos.xlsx` baixado (ver `data/raw/README.md`) e `etl/.env` configurado, rode duas vezes seguidas `python etl/d_energia_epe.py` e `python etl/d_socioenergetico.py`: o banco permanece com 1.360 observações e 32 indicadores, e `docs/qualidade/d_energia_epe.md` e `d_socioenergetico.md` saem aprovados (sem `.env`, use `--sem-carga`).
+  3. Rode `cd web && npm run dev` e abra http://localhost:5173/energia: confira o bloco âmbar estadual da Bahia (4 cards + 4 gráficos de linha, 2011–2025) separado dos proxies locais dos bairros (seletor de bairro, avisos metodológicos, cards com `Proxy/estimativa`, gráfico de barras e dicionário expansível de fórmulas), inclusive em largura mobile (390 px, sem rolagem horizontal).
+  4. Em http://localhost:5173/comparativo, selecione a dimensão "Socioenergética (proxies)" e confira a leitura metodológica e a tabela pareada.
 
 ---
 

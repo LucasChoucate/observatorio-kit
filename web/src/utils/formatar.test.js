@@ -78,6 +78,10 @@ describe('formatarValor', () => {
     expect(formatarValor(23425.5072, 'hab/km²')).toBe('23.426');
     expect(formatarValor(15.0367, '%')).toBe('15,0%');
     expect(formatarValor(1.6362, 'km²')).toBe('1,64');
+    expect(formatarValor(8048813.85, 'MWh')).toBe('8.048.814');
+    expect(formatarValor(6239343, 'unidades consumidoras')).toBe('6.239.343');
+    expect(formatarValor(108.83, 'kWh/mês')).toBe('108,83');
+    expect(formatarValor(54.26, 'pontos (0–100)')).toBe('54,3');
     expect(formatarValor(1.23456, 'outra')).toBe('1,23');
   });
 

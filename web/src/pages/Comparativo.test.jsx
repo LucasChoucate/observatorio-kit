@@ -191,6 +191,40 @@ describe('Comparativo', () => {
     expect(screen.getByText(/Iluminação pública não mede a continuidade/)).toBeInTheDocument();
   });
 
+  it('oferece a dimensão socioenergética com aviso sobre proxies e oculta indicadores estaduais', async () => {
+    vi.mocked(buscarIndicadores).mockResolvedValue([
+      ...indicadoresMock,
+      {
+        id: 4,
+        codigo: 'ene_consumo_residencial_ba',
+        nome: 'Consumo residencial na Bahia',
+        unidade: 'MWh',
+        dimensao: 'energetica',
+        classificacao: 'observado',
+      },
+      {
+        id: 5,
+        codigo: 'sen_pressao_termodemografica_pts',
+        nome: 'Pressão termodemográfica',
+        unidade: 'pontos (0–100)',
+        dimensao: 'socioenergetica',
+        classificacao: 'proxy',
+      },
+    ]);
+
+    render(<Comparativo />);
+    await screen.findByRole('heading', { name: 'Comparativo Territorial' });
+
+    const tabela = screen.getByTestId('tabela-comparativa');
+    expect(within(tabela).queryByText('Consumo residencial na Bahia')).not.toBeInTheDocument();
+
+    await userEvent.selectOptions(screen.getByLabelText('Dimensão:'), 'socioenergetica');
+    expect(
+      screen.getByRole('heading', { name: 'Leitura da dimensão socioenergética (proxies)' }),
+    ).toBeInTheDocument();
+    expect(within(tabela).getByText('Pressão termodemográfica')).toBeInTheDocument();
+  });
+
   it('exibe estado vazio quando não há observações', async () => {
     vi.mocked(buscarObservacoes).mockResolvedValue([]);
     render(<Comparativo />);

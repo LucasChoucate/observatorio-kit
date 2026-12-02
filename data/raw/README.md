@@ -73,7 +73,20 @@ em `Censo_Demografico_2022/Dados_percentuais_das_Caracteristicas_urbanisticas_do
 Na mesma divulgação há os recortes `entorno_moradores` (V05200 a V05234, contagem de moradores) e
 `entorno_faces` (V05400 a V05434, contagem de faces de quadra), não usados no observatório.
 
-## Outros arquivos por bairro disponíveis (para as etapas C e D)
+## Etapa D (energia — EPE)
+
+Dados abertos do Anuário Estatístico de Energia Elétrica da Empresa de Pesquisa Energética (EPE), página oficial:
+`https://www.epe.gov.br/pt/publicacoes-dados-abertos/dados-abertos/dados-do-anuario-estatistico-de-energia-eletrica`
+
+| Arquivo | URL | Acesso | Usado por |
+|---|---|---|---|
+| `Dados brutos.xlsx` (24,6 MB) | [link](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/dados-abertos/Documents/Dados%20brutos.xlsx) | 2026-11-29 | `etl/d_energia_epe.py` (série 2011–2025, Bahia e Brasil) |
+| `Anuario-Dicionario-de-Dados.pdf` | [link](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/dados-abertos/Documents/Anuario-Dicionario-de-Dados.pdf) | 2026-11-29 | consulta (definições das colunas de `Dados brutos.xlsx`) |
+| `anuario-workbook.xlsx` (opcional, conferência) | [link](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-160/topico-168/anuario-workbook.xlsx) | 2026-11-29 | `etl/d_energia_epe.py` (validação cruzada contra as Tabelas 4.17 e 3.62) |
+
+Verificação de energia elétrica domiciliar no Censo 2022 (IBGE): consultado o `dicionario_de_dados_agregados_por_setores_censitarios_20261113.xlsx` (todas as 6 abas) e a API SIDRA (`pesquisa=CD`). O Censo Demográfico 2022 não investigou nem publicou variável de existência ou origem de energia elétrica nos domicílios por bairro (registrado em `docs/catalogo/CATALOGO.md`). Os proxies socioenergéticos (`etl/d_socioenergetico.py`) combinam os CSVs tratados das etapas A, B e C em `data/processed/`.
+
+## Outros arquivos por bairro disponíveis (para a etapa E)
 
 Mesmo diretório `Agregados_por_Bairro_csv/` (há equivalentes por município em `Agregados_por_Municipio_csv/`):
 

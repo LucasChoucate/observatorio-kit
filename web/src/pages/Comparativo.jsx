@@ -33,6 +33,7 @@ const DIMENSOES = [
   { valor: 'habitacional', rotulo: 'Habitacional' },
   { valor: 'economica', rotulo: 'Econômica' },
   { valor: 'urbana', rotulo: 'Urbana (entorno)' },
+  { valor: 'socioenergetica', rotulo: 'Socioenergética (proxies)' },
 ];
 
 const ROTULOS_COMPACTOS = {
@@ -88,6 +89,11 @@ const ANALISES_DIMENSAO = {
     texto:
       'O rendimento por bairro é o do responsável pelo domicílio (média e mediana, em valores nominais de 2022). A média é sensível a valores extremos, por isso a comparação mais segura é pela mediana. Baixa renda não comprova, sozinha, pobreza energética.',
   },
+  socioenergetica: {
+    titulo: 'Leitura da dimensão socioenergética (proxies)',
+    texto:
+      'Estes indicadores têm classificação proxy: combinam variáveis agregadas do Censo 2022 nos próprios bairros para discutir folga orçamentária estimada por morador, exposição térmica potencial e restrições físico-operacionais do tecido urbano. Não medem consumo em kWh, interrupções nem pobreza energética familiar diretamente. Os dados estaduais da EPE ficam separados na Tela 4.',
+  },
 };
 
 const CORES_DIMENSAO = {
@@ -130,9 +136,11 @@ export default function Comparativo() {
 
       const { indicadores, observacoes } = dados;
 
-      // 1. Indicadores por dimensão
+      // 1. Indicadores por dimensão (exclui energetica estadual da EPE, exibida na Tela 4)
       const indFiltrados = indicadores.filter(
-        (ind) => dimensaoFiltro === 'todas' || ind.dimensao === dimensaoFiltro,
+        (ind) =>
+          ind.dimensao !== 'energetica' &&
+          (dimensaoFiltro === 'todas' || ind.dimensao === dimensaoFiltro),
       );
 
       // 2. Linhas da tabela comparativa

@@ -13,7 +13,7 @@ Projeto integrador da UC Desenvolvimento Fullstack, SENAI CIMATEC, Prof. Celso B
 | A | Lucas Choucate | [@LucasChoucate](https://github.com/LucasChoucate) | Fundação do projeto (repositório, Supabase, React, Vercel), dados demográficos, Tela 1 |
 | B | Yasmin Queiroz | [@yasminqjs](https://github.com/yasminqjs) | Renda, escolaridade e habitação, Tela 2 (comparativo) |
 | C | Ramon Papes | [@RamonPapes](https://github.com/RamonPapes) | Infraestrutura urbana, malha territorial, Tela 3 (mapa) |
-| D | [nome] | [@usuario] | Dados energéticos (EPE), proxies socioenergéticos, Tela 4 |
+| D | Rafael Cezimbra | [@rafacezimbra](https://github.com/rafacezimbra) | Dados energéticos (EPE), proxies socioenergéticos, Tela 4 |
 | E | [nome] | [@usuario] | IPEA, Tela 5 (metodologia), IEVS, relatório e entrega final |
 
 ## Stack
