@@ -12,7 +12,7 @@ Este arquivo é a memória compartilhada da equipe. A IA de cada integrante lê 
 | B | Renda, escolaridade, habitação (Tela 2) | Yasmin Queiroz (@yasminqjs) | concluída | `feature/etapa-b-renda-habitacao` | [#9](https://github.com/LucasChoucate/observatorio-kit/pull/9) | 2026-11-22 |
 | C | Infraestrutura urbana + mapa (Tela 3) | Ramon Papes (@RamonPapes) | concluída | `feature/etapa-c-mapa-urbano` | [#10](https://github.com/LucasChoucate/observatorio-kit/pull/10) | 2026-11-27 |
 | D | Energia (Tela 4) | Rafael Cezimbra (@rafacezimbra) | concluída | `feature/etapa-d-energia` | | 2026-11-29 |
-| E | IPEA, metodologia, IEVS, fechamento (Tela 5) | Ícaro Yan Rosário da Silva (@icaro-cimatec) | concluída com pendências | `feature/etapa-e-metodologia-final` | | 2026-12-02 |
+| E | IPEA, metodologia, IEVS, fechamento (Tela 5) | Ícaro Yan Rosário da Silva (@icaro-cimatec) | concluída com pendências | `feature/etapa-e-metodologia-final` | [#12](https://github.com/LucasChoucate/observatorio-kit/pull/12) | 2026-12-02 |
 
 Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída com pendências`.
 
@@ -298,7 +298,7 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 - [x] Revisão geral: cinco telas conferidas com dados reais em desktop e viewport móvel; sem overflow horizontal nem estado de erro; as 12 visualizações acima estão listadas
 - [x] Nenhuma chave `service_role` versionada; só há referências de configuração e valor de exemplo nos arquivos apropriados
 - [x] `npm run lint`, `npm test`, `npm run format:check` e `npm run build` aprovados localmente (99 testes)
-- [ ] CI verde no GitHub (depende da abertura do PR da etapa E)
+- [ ] CI verde no GitHub (PR #12 aberto; execução GitHub Actions aguardando aprovação e verificação Vercel bloqueada por autorização)
 - [x] Catálogo consolidado com 12 ou mais indicadores
 - [x] `docs/relatorio/00`, `08` e `09` escritos
 - [x] `RELATORIO.md` consolidado e `RELATORIO.pdf` gerado (11 páginas; capa com integrantes e papéis)
@@ -317,14 +317,16 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 - Criados os relatórios 00, 08, 09 e o consolidado `docs/relatorio/RELATORIO.md`, roteiro `docs/DEMO.md`, atualização do catálogo, README e membros da equipe.
 - `RELATORIO.pdf` exportado do Markdown renderizado e validado (11 páginas; assinatura `%PDF-1.4`, marcador final `%%EOF` e texto/capa conferidos).
 - Verificações locais: `npm run lint`, `npm test` (99 testes), `npm run format:check`, `npm run build` e `python -m unittest discover -s etl/tests -v` passaram. As cinco telas foram verificadas com dados reais em viewport móvel (390 px) e desktop (1366 px), sem overflow horizontal nem estado de erro. Tela 5 carregou os quatro cenários IEVS; Tela 2 mostrou o IVS com aviso de escala municipal.
+- Branch publicada no fork `icaro-cimatec/observatorio-kit`; PR #12 aberto para `develop` no repositório principal.
 - **Decisões tomadas:**
 - Nenhuma UDH do IPEA foi atribuída aos bairros: a correspondência geométrica exata não foi confirmada. O IVS é mantido só em Salvador, no ano 2010.
 - O IEVS é explicitamente exploratório, não oficial e não validado como medida de pobreza energética. A referência min-max inclui apenas os dois bairros e Salvador; scores/ranks são dependentes desse conjunto e dos pesos, sem inferência domiciliar.
 - **Pendências / problemas conhecidos:**
 - `etl/.env` existe localmente e está ignorado pelo Git; não registrar nem compartilhar seu conteúdo. `web/.env.local` continua ausente; a revisão visual real foi feita com as variáveis públicas definidas apenas no processo local de Vite, sem criar arquivo de ambiente.
-- O push para `origin` foi negado com HTTP 403 (`Permission to LucasChoucate/observatorio-kit.git denied to icaro-cimatec`). O GitHub CLI está instalado, mas ainda não autenticado; não foi possível criar o PR nem verificar o CI. É necessário autenticar o `gh` e obter acesso de escrita para `icaro-cimatec` ou usar um fork autorizado.
-- O PR para `develop`, PR `develop → main`, deploy público, tag `v1.0.0` e Release continuam pendentes de acesso ao GitHub e da revisão/merge.
-- **O que a próxima pessoa precisa saber:** solicitar ao mantenedor permissão de escrita para `icaro-cimatec` (ou usar um fork autorizado), então publicar `feature/etapa-e-metodologia-final` e abrir o PR para `develop`, revisado por Lucas Choucate. Depois do merge, abrir o PR `develop → main`, verificar a URL Vercel e criar a tag/Release `v1.0.0`. Não marcar a produção como concluída antes da verificação.
+- O push direto para `origin` foi negado com HTTP 403, então a branch foi publicada no fork autorizado e o PR #12 foi aberto. A solicitação para atribuir Lucas Choucate como revisor foi rejeitada pelo GitHub (`RequestReviewsByLogin`); um mantenedor deve adicionar o revisor.
+- CI do PR #12: workflow GitHub Actions está `action_required` (aguardando aprovação para rodar em PR vindo de fork); check da Vercel falhou com “Authorization required to deploy”. Um mantenedor precisa aprovar a execução do workflow e autorizar a integração do projeto na Vercel.
+- O PR para `develop` está aberto; PR `develop → main`, deploy público, tag `v1.0.0` e Release continuam pendentes de revisão, aprovação e merge.
+- **O que a próxima pessoa precisa saber:** PR #12 já está aberto a partir do fork. Peça a um mantenedor para aprovar o workflow de CI, autorizar Vercel e solicitar revisão de Lucas Choucate; depois da aprovação e merge em `develop`, abrir o PR `develop → main`, verificar a URL Vercel e criar a tag/Release `v1.0.0`. Não marcar a produção como concluída antes da verificação.
 - **Como testar:**
   1. `python etl/e_ipea_ivs.py --sem-carga` e `python etl/e_ievs.py --sem-carga`; execute cada script duas vezes e compare as saídas. Com credenciais Supabase, rode também sem `--sem-carga` duas vezes para verificar que os upserts não duplicam linhas.
   2. `python -m unittest discover -s etl/tests -v`.
