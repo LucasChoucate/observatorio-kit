@@ -293,9 +293,9 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 ### Critérios de aceite
 - [x] Revisão do PR da etapa D feita (PR #11 integrado à `develop`)
 - [x] IVS do IPEA carregado no Supabase na escala e ano reais; 4 índices e 4 observações municipais de Salvador, 2010
-- [x] Tela 5 dinâmica: dicionário de indicadores com filtros, fontes, classificação, limitações e arquitetura (implementada e testada com serviços simulados; integração com Supabase ainda depende das variáveis de ambiente)
+- [x] Tela 5 dinâmica: dicionário de indicadores com filtros, fontes, classificação, limitações e arquitetura (conferida no Supabase real; sensibilidade mostra os quatro cenários do IEVS)
 - [x] IEVS exploratório com normalização, pesos e sensibilidade; 3 observações e análise carregadas no Supabase
-- [ ] Revisão geral: todas as telas responsivas, 6 ou mais visualizações listadas acima (12 visualizações já constam nesta lista; largura de 390 px sem overflow foi verificada apenas no estado de erro sem dados, pois não há conexão Supabase local)
+- [x] Revisão geral: cinco telas conferidas com dados reais em desktop e viewport móvel; sem overflow horizontal nem estado de erro; as 12 visualizações acima estão listadas
 - [x] Nenhuma chave `service_role` versionada; só há referências de configuração e valor de exemplo nos arquivos apropriados
 - [x] `npm run lint`, `npm test`, `npm run format:check` e `npm run build` aprovados localmente (99 testes)
 - [ ] CI verde no GitHub (depende da abertura do PR da etapa E)
@@ -316,13 +316,13 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 - Carga real no Supabase validada: 4 observações IVS municipais, 3 observações IEVS, um registro de sensibilidade, nenhuma chave duplicada (território, indicador, ano). A data de acesso da fonte `IPEA_IVS` foi atualizada para `2026-12-02` e confirmada.
 - Criados os relatórios 00, 08, 09 e o consolidado `docs/relatorio/RELATORIO.md`, roteiro `docs/DEMO.md`, atualização do catálogo, README e membros da equipe.
 - `RELATORIO.pdf` exportado do Markdown renderizado e validado (11 páginas; assinatura `%PDF-1.4`, marcador final `%%EOF` e texto/capa conferidos).
-- Verificações locais: `npm run lint`, `npm test` (99 testes), `npm run format:check`, `npm run build` e `python -m unittest discover -s etl/tests -v` passaram. O teste visual a 390 px não encontrou overflow horizontal no estado sem conexão; sem dados reais não foi possível validar visualmente o conteúdo de todas as telas.
+- Verificações locais: `npm run lint`, `npm test` (99 testes), `npm run format:check`, `npm run build` e `python -m unittest discover -s etl/tests -v` passaram. As cinco telas foram verificadas com dados reais em viewport móvel (390 px) e desktop (1366 px), sem overflow horizontal nem estado de erro. Tela 5 carregou os quatro cenários IEVS; Tela 2 mostrou o IVS com aviso de escala municipal.
 - **Decisões tomadas:**
 - Nenhuma UDH do IPEA foi atribuída aos bairros: a correspondência geométrica exata não foi confirmada. O IVS é mantido só em Salvador, no ano 2010.
 - O IEVS é explicitamente exploratório, não oficial e não validado como medida de pobreza energética. A referência min-max inclui apenas os dois bairros e Salvador; scores/ranks são dependentes desse conjunto e dos pesos, sem inferência domiciliar.
 - **Pendências / problemas conhecidos:**
-- `etl/.env` existe localmente e está ignorado pelo Git; não registrar nem compartilhar seu conteúdo. `web/.env.local` ainda não existe, então a validação visual com os dados reais do Supabase segue pendente.
-- O push para `origin` foi negado com HTTP 403 (`Permission to LucasChoucate/observatorio-kit.git denied to icaro-cimatec`). O GitHub CLI está instalado, mas ainda não autenticado; não foi possível criar o PR nem verificar o CI.
+- `etl/.env` existe localmente e está ignorado pelo Git; não registrar nem compartilhar seu conteúdo. `web/.env.local` continua ausente; a revisão visual real foi feita com as variáveis públicas definidas apenas no processo local de Vite, sem criar arquivo de ambiente.
+- O push para `origin` foi negado com HTTP 403 (`Permission to LucasChoucate/observatorio-kit.git denied to icaro-cimatec`). O GitHub CLI está instalado, mas ainda não autenticado; não foi possível criar o PR nem verificar o CI. É necessário autenticar o `gh` e obter acesso de escrita para `icaro-cimatec` ou usar um fork autorizado.
 - O PR para `develop`, PR `develop → main`, deploy público, tag `v1.0.0` e Release continuam pendentes de acesso ao GitHub e da revisão/merge.
 - **O que a próxima pessoa precisa saber:** solicitar ao mantenedor permissão de escrita para `icaro-cimatec` (ou usar um fork autorizado), então publicar `feature/etapa-e-metodologia-final` e abrir o PR para `develop`, revisado por Lucas Choucate. Depois do merge, abrir o PR `develop → main`, verificar a URL Vercel e criar a tag/Release `v1.0.0`. Não marcar a produção como concluída antes da verificação.
 - **Como testar:**
@@ -330,4 +330,4 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
   2. `python -m unittest discover -s etl/tests -v`.
   3. Em `web/`: `npm run lint`, `npm test`, `npm run format:check` e `npm run build`.
   4. Com credenciais autorizadas, carregar os ETLs duas vezes e conferir no Supabase quatro observações IVS em Salvador, três observações `sen_ievs` e um único registro `IEVS - cenários de sensibilidade` em `analises`.
-  5. Com `web/.env.local` configurado, abrir as cinco telas em desktop e celular, confirmar selos de escala/ano e filtros da Tela 5, além da ordem dos cenários IEVS.
+  5. Iniciar o Vite com `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no ambiente local (ou criar `web/.env.local`, ignorado pelo Git), abrir as cinco telas em desktop e celular e confirmar selos de escala/ano, filtros da Tela 5 e os quatro cenários IEVS.
