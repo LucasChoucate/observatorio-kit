@@ -99,3 +99,21 @@ Mesmo diretório `Agregados_por_Bairro_csv/` (há equivalentes por município em
 - `Agregados_por_bairros_domicilios_quilombolas_BR.zip`, `..._pessoas_quilombolas_BR.zip`
 
 As etapas seguintes acrescentam aqui as linhas dos arquivos que baixarem.
+
+## Etapa E (IPEA — IVS)
+
+Os valores de Salvador foram consultados na API pública do Atlas da Vulnerabilidade Social, com
+filtros para município `Salvador (BA)` (id IPEA `926`), Censo `2010` (id do ano `14`) e as quatro
+variáveis oficiais `ivs_c`, `ivs_infraestrutura_urbana_c`, `ivs_capital_humano_c` e
+`ivs_renda_e_trabalho_c`. O ETL consulta a API diretamente; não é necessário baixar arquivo bruto.
+
+| Recurso | URL | Acesso | Usado por |
+|---|---|---|---|
+| Atlas da Vulnerabilidade Social | https://ivs.ipea.gov.br/ | 2026-12-02 | `etl/e_ipea_ivs.py` |
+| API de consulta tabular (`getgrid`) | https://ivs.ipea.gov.br/api/api/getgrid | 2026-12-02 | `etl/e_ipea_ivs.py` (Salvador, 2010) |
+
+O Atlas também apresenta Unidades de Desenvolvimento Humano (UDHs) para Salvador. A interface
+consultada não permitiu confirmar uma correspondência geométrica exata entre qualquer UDH e os
+códigos de bairro do IBGE (`2927408018` e `2927408117`). Por isso, nenhuma observação de UDH foi
+carregada como bairro; o IVS usado no projeto fica somente no município Salvador. Ver
+`docs/qualidade/e_ipea_ivs.md`.
