@@ -292,9 +292,9 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 
 ### Critérios de aceite
 - [x] Revisão do PR da etapa D feita (PR #11 integrado à `develop`)
-- [ ] IVS do IPEA carregado na escala e ano reais, com limitação documentada (CSV e relatório de qualidade gerados; carga no Supabase depende de `etl/.env`)
+- [x] IVS do IPEA carregado no Supabase na escala e ano reais; 4 índices e 4 observações municipais de Salvador, 2010
 - [x] Tela 5 dinâmica: dicionário de indicadores com filtros, fontes, classificação, limitações e arquitetura (implementada e testada com serviços simulados; integração com Supabase ainda depende das variáveis de ambiente)
-- [ ] IEVS exploratório com normalização, pesos e sensibilidade (ETL, saídas e teste local concluídos; carga e exibição real dependem do Supabase)
+- [x] IEVS exploratório com normalização, pesos e sensibilidade; 3 observações e análise carregadas no Supabase
 - [ ] Revisão geral: todas as telas responsivas, 6 ou mais visualizações listadas acima (12 visualizações já constam nesta lista; largura de 390 px sem overflow foi verificada apenas no estado de erro sem dados, pois não há conexão Supabase local)
 - [x] Nenhuma chave `service_role` versionada; só há referências de configuração e valor de exemplo nos arquivos apropriados
 - [x] `npm run lint`, `npm test`, `npm run format:check` e `npm run build` aprovados localmente (99 testes)
@@ -309,10 +309,11 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 ### Registro de passagem
 - **O que foi feito:**
 - Revisado o PR #11 da etapa D, já integrado em `develop`.
-- Implementados `etl/e_ipea_ivs.py` e `etl/e_ievs.py`, com testes Python. Os ETLs foram executados duas vezes em `--sem-carga`, gerando `data/processed/e_ipea_ivs.csv`, `data/processed/e_ievs.csv`, `data/processed/e_ievs_sensibilidade.csv` e os relatórios aprovados em `docs/qualidade/`.
+- Implementados `etl/e_ipea_ivs.py` e `etl/e_ievs.py`, com testes Python. Os ETLs foram executados duas vezes em `--sem-carga` e, após configuração local do Supabase, duas vezes com carga. Geraram `data/processed/e_ipea_ivs.csv`, `data/processed/e_ievs.csv`, `data/processed/e_ievs_sensibilidade.csv` e os relatórios aprovados em `docs/qualidade/`.
 - IVS oficial do IPEA para Salvador (município), Censo 2010: IVS geral 0,350; infraestrutura urbana 0,426; capital humano 0,300; renda e trabalho 0,324. A Tela 2 mostra fonte, ano, escala e aviso de que os valores não representam os bairros.
 - IEVS usa oito indicadores do Censo 2022, normalização min-max por variável entre Beiru/Tancredo Neves, Pernambués e Salvador, pesos iguais no cenário-base e três cenários alternativos. No cenário-base, os escores são 68,87, 42,35 e 44,44, respectivamente. A ordem entre os dois bairros permanece Beiru > Pernambués nos quatro cenários; Salvador muda de posição. Os resultados estão na seção 09 e na Tela 5 quando a análise for carregada.
 - Tela 5 consulta indicadores, fontes, territórios, metadados paginados de observações e análises do Supabase; inclui filtros, cobertura por ano/escala, limitações, arquitetura e sensibilidade do IEVS. Incluídos testes da tela e paginação acima do limite de 1.000 linhas do PostgREST.
+- Carga real no Supabase validada: 4 observações IVS municipais, 3 observações IEVS, um registro de sensibilidade, nenhuma chave duplicada (território, indicador, ano). A data de acesso da fonte `IPEA_IVS` foi atualizada para `2026-12-02` e confirmada.
 - Criados os relatórios 00, 08, 09 e o consolidado `docs/relatorio/RELATORIO.md`, roteiro `docs/DEMO.md`, atualização do catálogo, README e membros da equipe.
 - `RELATORIO.pdf` exportado do Markdown renderizado e validado (11 páginas; assinatura `%PDF-1.4`, marcador final `%%EOF` e texto/capa conferidos).
 - Verificações locais: `npm run lint`, `npm test` (99 testes), `npm run format:check`, `npm run build` e `python -m unittest discover -s etl/tests -v` passaram. O teste visual a 390 px não encontrou overflow horizontal no estado sem conexão; sem dados reais não foi possível validar visualmente o conteúdo de todas as telas.
@@ -320,8 +321,8 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 - Nenhuma UDH do IPEA foi atribuída aos bairros: a correspondência geométrica exata não foi confirmada. O IVS é mantido só em Salvador, no ano 2010.
 - O IEVS é explicitamente exploratório, não oficial e não validado como medida de pobreza energética. A referência min-max inclui apenas os dois bairros e Salvador; scores/ranks são dependentes desse conjunto e dos pesos, sem inferência domiciliar.
 - **Pendências / problemas conhecidos:**
-- Não existem `etl/.env` nem `web/.env.local`; portanto, a carga/upsert no Supabase e a apresentação com dados reais ainda não foram testados. O seed registra acesso ao IPEA em 2026-12-02 e precisa ser reaplicado no SQL Editor.
-- O push para `origin` foi negado com HTTP 403 (`Permission to LucasChoucate/observatorio-kit.git denied to icaro-cimatec`). Não foi possível criar o PR nem verificar o CI. `gh` também não está instalado.
+- `etl/.env` existe localmente e está ignorado pelo Git; não registrar nem compartilhar seu conteúdo. `web/.env.local` ainda não existe, então a validação visual com os dados reais do Supabase segue pendente.
+- O push para `origin` foi negado com HTTP 403 (`Permission to LucasChoucate/observatorio-kit.git denied to icaro-cimatec`). O GitHub CLI está instalado, mas ainda não autenticado; não foi possível criar o PR nem verificar o CI.
 - O PR para `develop`, PR `develop → main`, deploy público, tag `v1.0.0` e Release continuam pendentes de acesso ao GitHub e da revisão/merge.
 - **O que a próxima pessoa precisa saber:** solicitar ao mantenedor permissão de escrita para `icaro-cimatec` (ou usar um fork autorizado), então publicar `feature/etapa-e-metodologia-final` e abrir o PR para `develop`, revisado por Lucas Choucate. Depois do merge, abrir o PR `develop → main`, verificar a URL Vercel e criar a tag/Release `v1.0.0`. Não marcar a produção como concluída antes da verificação.
 - **Como testar:**
