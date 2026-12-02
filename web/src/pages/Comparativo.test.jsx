@@ -225,6 +225,57 @@ describe('Comparativo', () => {
     expect(within(tabela).getByText('Pressão termodemográfica')).toBeInTheDocument();
   });
 
+  it('exibe o IVS do IPEA com o ano e a escala municipal, sem atribuí-lo aos bairros', async () => {
+    vi.mocked(buscarIndicadores).mockResolvedValue([
+      ...indicadoresMock,
+      {
+        id: 6,
+        codigo: 'soc_ivs',
+        nome: 'Índice de Vulnerabilidade Social (IVS)',
+        unidade: 'índice (0–1)',
+        dimensao: 'social',
+        classificacao: 'observado',
+      },
+    ]);
+    vi.mocked(buscarObservacoes).mockResolvedValue([
+      ...observacoesMock,
+      {
+        codigo_ibge: '2927408',
+        territorio_tipo: 'municipio',
+        territorio: 'Salvador',
+        indicador_codigo: 'soc_ivs',
+        indicador: 'Índice de Vulnerabilidade Social (IVS)',
+        ano: 2010,
+        valor: 0.35,
+        unidade: 'índice (0–1)',
+        fonte_sigla: 'IPEA_IVS',
+        instituicao: 'Instituto de Pesquisa Econômica Aplicada (IPEA)',
+        fonte_titulo: 'Atlas da Vulnerabilidade Social',
+        fonte_url: 'https://ivs.ipea.gov.br/',
+        classificacao: 'observado',
+      },
+    ]);
+
+    render(<Comparativo />);
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'IVS do IPEA — referência municipal de Salvador',
+      }),
+    ).toBeVisible();
+    const ivsCard = within(
+      screen.getByRole('region', {
+        name: 'IVS do IPEA — referência municipal de Salvador',
+      }),
+    )
+      .getByRole('heading', { name: 'Índice de Vulnerabilidade Social (IVS)' })
+      .closest('article');
+    expect(within(ivsCard).getByText('0,350')).toBeInTheDocument();
+    expect(screen.getByText('Ano: 2010')).toBeInTheDocument();
+    expect(screen.getByText('Escala: Município')).toBeInTheDocument();
+    expect(screen.getByText(/não representa Beiru\/Tancredo Neves nem Pernambués/)).toBeVisible();
+  });
+
   it('exibe estado vazio quando não há observações', async () => {
     vi.mocked(buscarObservacoes).mockResolvedValue([]);
     render(<Comparativo />);

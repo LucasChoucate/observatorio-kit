@@ -56,6 +56,7 @@ const CASAS_POR_UNIDADE = {
   'unidades consumidoras': 0,
   'kWh/mês': 2,
   'pontos (0–100)': 1,
+  'índice (0–1)': 3,
 };
 
 /** Unidades que já aparecem dentro do valor formatado (%, R$) e não precisam de rótulo à parte. */

@@ -82,6 +82,7 @@ describe('formatarValor', () => {
     expect(formatarValor(6239343, 'unidades consumidoras')).toBe('6.239.343');
     expect(formatarValor(108.83, 'kWh/mês')).toBe('108,83');
     expect(formatarValor(54.26, 'pontos (0–100)')).toBe('54,3');
+    expect(formatarValor(0.35, 'índice (0–1)')).toBe('0,350');
     expect(formatarValor(1.23456, 'outra')).toBe('1,23');
   });
 
