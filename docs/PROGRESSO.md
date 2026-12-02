@@ -321,8 +321,9 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 - O IEVS é explicitamente exploratório, não oficial e não validado como medida de pobreza energética. A referência min-max inclui apenas os dois bairros e Salvador; scores/ranks são dependentes desse conjunto e dos pesos, sem inferência domiciliar.
 - **Pendências / problemas conhecidos:**
 - Não existem `etl/.env` nem `web/.env.local`; portanto, a carga/upsert no Supabase e a apresentação com dados reais ainda não foram testados. O seed registra acesso ao IPEA em 2026-12-02 e precisa ser reaplicado no SQL Editor.
-- Não há `gh` instalado. CI, PR da etapa E para `develop`, PR `develop → main`, deploy público, tag `v1.0.0` e Release não foram criados/verificados.
-- **O que a próxima pessoa precisa saber:** esta é a etapa final; depois de concluir as pendências, revisar o PR para `develop` com Lucas Choucate, mesclar, abrir o PR `develop → main`, verificar a URL Vercel e criar a tag/Release `v1.0.0`. Não marcar a produção como concluída antes da verificação.
+- O push para `origin` foi negado com HTTP 403 (`Permission to LucasChoucate/observatorio-kit.git denied to icaro-cimatec`). Não foi possível criar o PR nem verificar o CI. `gh` também não está instalado.
+- O PR para `develop`, PR `develop → main`, deploy público, tag `v1.0.0` e Release continuam pendentes de acesso ao GitHub e da revisão/merge.
+- **O que a próxima pessoa precisa saber:** solicitar ao mantenedor permissão de escrita para `icaro-cimatec` (ou usar um fork autorizado), então publicar `feature/etapa-e-metodologia-final` e abrir o PR para `develop`, revisado por Lucas Choucate. Depois do merge, abrir o PR `develop → main`, verificar a URL Vercel e criar a tag/Release `v1.0.0`. Não marcar a produção como concluída antes da verificação.
 - **Como testar:**
   1. `python etl/e_ipea_ivs.py --sem-carga` e `python etl/e_ievs.py --sem-carga`; execute cada script duas vezes e compare as saídas. Com credenciais Supabase, rode também sem `--sem-carga` duas vezes para verificar que os upserts não duplicam linhas.
   2. `python -m unittest discover -s etl/tests -v`.
