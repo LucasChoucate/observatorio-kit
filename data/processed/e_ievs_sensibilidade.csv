@@ -1,0 +1,13 @@
+cenario,nome_cenario,pesos,codigo_ibge,territorio,valor,posicao
+equilibrado,Pesos iguais,"{""habitacional"": 0.3333333333333333, ""renda"": 0.3333333333333333, ""urbana"": 0.3333333333333333}",2927408018,Beiru / Tancredo Neves,68.87,1
+equilibrado,Pesos iguais,"{""habitacional"": 0.3333333333333333, ""renda"": 0.3333333333333333, ""urbana"": 0.3333333333333333}",2927408117,Pernambués,42.35,3
+equilibrado,Pesos iguais,"{""habitacional"": 0.3333333333333333, ""renda"": 0.3333333333333333, ""urbana"": 0.3333333333333333}",2927408,Salvador,44.44,2
+renda_prioritaria,Renda prioritária,"{""habitacional"": 0.2, ""renda"": 0.6, ""urbana"": 0.2}",2927408018,Beiru / Tancredo Neves,81.32,1
+renda_prioritaria,Renda prioritária,"{""habitacional"": 0.2, ""renda"": 0.6, ""urbana"": 0.2}",2927408117,Pernambués,60.43,2
+renda_prioritaria,Renda prioritária,"{""habitacional"": 0.2, ""renda"": 0.6, ""urbana"": 0.2}",2927408,Salvador,26.67,3
+habitacao_prioritaria,Habitação prioritária,"{""habitacional"": 0.6, ""renda"": 0.2, ""urbana"": 0.2}",2927408018,Beiru / Tancredo Neves,50.39,2
+habitacao_prioritaria,Habitação prioritária,"{""habitacional"": 0.6, ""renda"": 0.2, ""urbana"": 0.2}",2927408117,Pernambués,27.24,3
+habitacao_prioritaria,Habitação prioritária,"{""habitacional"": 0.6, ""renda"": 0.2, ""urbana"": 0.2}",2927408,Salvador,66.67,1
+urbana_prioritaria,Condições urbanas prioritárias,"{""habitacional"": 0.2, ""renda"": 0.2, ""urbana"": 0.6}",2927408018,Beiru / Tancredo Neves,74.89,1
+urbana_prioritaria,Condições urbanas prioritárias,"{""habitacional"": 0.2, ""renda"": 0.2, ""urbana"": 0.6}",2927408117,Pernambués,39.39,3
+urbana_prioritaria,Condições urbanas prioritárias,"{""habitacional"": 0.2, ""renda"": 0.2, ""urbana"": 0.6}",2927408,Salvador,40.0,2

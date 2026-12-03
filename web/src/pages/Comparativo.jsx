@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import EstadoCarregando from '../components/EstadoCarregando';
 import EstadoErro from '../components/EstadoErro';
 import EstadoVazio from '../components/EstadoVazio';
+import CardIndicador from '../components/CardIndicador';
 import GraficoBarras from '../components/GraficoBarras';
 import SeloFonte from '../components/SeloFonte';
 import { useConsulta } from '../hooks/useConsulta';
@@ -34,6 +35,13 @@ const DIMENSOES = [
   { valor: 'economica', rotulo: 'Econômica' },
   { valor: 'urbana', rotulo: 'Urbana (entorno)' },
   { valor: 'socioenergetica', rotulo: 'Socioenergética (proxies)' },
+];
+
+const CODIGOS_IVS = [
+  'soc_ivs',
+  'soc_ivs_infraestrutura_urbana',
+  'soc_ivs_capital_humano',
+  'soc_ivs_renda_trabalho',
 ];
 
 const ROTULOS_COMPACTOS = {
@@ -272,6 +280,11 @@ export default function Comparativo() {
   }
 
   const analiseAtual = ANALISES_DIMENSAO[dimensaoFiltro] || ANALISES_DIMENSAO.todas;
+  const referenciasIvs = CODIGOS_IVS.flatMap((codigo) => {
+    const indicador = dados.indicadores.find((item) => item.codigo === codigo);
+    const observacao = encontrarObservacao(dados.observacoes, codigo, CODIGO_SALVADOR);
+    return indicador && observacao ? [{ indicador, observacao }] : [];
+  });
 
   return (
     <div className="space-y-8">
@@ -346,6 +359,32 @@ export default function Comparativo() {
             salário mínimo, por isso a concentração de baixa renda não pode ser calculada nesta
             escala. A média é sensível a valores extremos; compare preferencialmente a mediana.
           </p>
+        </section>
+      )}
+
+      {referenciasIvs.length > 0 && (
+        <section
+          aria-labelledby="ivs-referencia-municipal"
+          className="space-y-3 rounded-xl border border-sky-200 bg-sky-50/70 p-4 sm:p-5"
+        >
+          <div>
+            <h2 id="ivs-referencia-municipal" className="font-semibold text-sky-950">
+              IVS do IPEA — referência municipal de Salvador
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-sky-900">
+              Valores publicados para o município no Censo 2010. Esta escala não representa
+              Beiru/Tancredo Neves nem Pernambués e não é diretamente comparável ao Censo 2022.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {referenciasIvs.map(({ indicador, observacao }) => (
+              <CardIndicador
+                key={indicador.codigo}
+                titulo={indicador.nome}
+                observacao={observacao}
+              />
+            ))}
+          </div>
         </section>
       )}
 

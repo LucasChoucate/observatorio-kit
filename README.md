@@ -4,7 +4,7 @@ Aplicação web que integra dados públicos do IBGE (Censo 2022), do IPEA (Atlas
 
 Projeto integrador da UC Desenvolvimento Fullstack, SENAI CIMATEC, Prof. Celso Barreto (AV3).
 
-**Aplicação publicada:** https://observatorio-kit.vercel.app
+**URL de produção prevista:** https://observatorio-kit.vercel.app (o deploy final depende do PR `develop → main` da etapa E)
 
 ## Equipe
 
@@ -14,7 +14,7 @@ Projeto integrador da UC Desenvolvimento Fullstack, SENAI CIMATEC, Prof. Celso B
 | B | Yasmin Queiroz | [@yasminqjs](https://github.com/yasminqjs) | Renda, escolaridade e habitação, Tela 2 (comparativo) |
 | C | Ramon Papes | [@RamonPapes](https://github.com/RamonPapes) | Infraestrutura urbana, malha territorial, Tela 3 (mapa) |
 | D | Rafael Cezimbra | [@rafacezimbra](https://github.com/rafacezimbra) | Dados energéticos (EPE), proxies socioenergéticos, Tela 4 |
-| E | [nome] | [@usuario] | IPEA, Tela 5 (metodologia), IEVS, relatório e entrega final |
+| E | Ícaro Yan Rosário da Silva | [@icaro-cimatec](https://github.com/icaro-cimatec) | IPEA, Tela 5 (metodologia), IEVS, relatório e entrega final |
 
 ## Stack
 
@@ -85,6 +85,9 @@ cp etl/.env.example etl/.env    # preencha SUPABASE_URL e SUPABASE_SERVICE_ROLE_
    rodado várias vezes sem duplicar dados (upsert).
 3. Etapa C: rode `python etl/c_malha.py` antes de `python etl/c_urbano.py`. O primeiro gera os
    GeoJSON de `web/public/geo/` e cadastra os setores censitários, e o segundo grava os valores por setor.
+4. Etapa E: rode `python etl/e_ipea_ivs.py` para consultar o IVS municipal de Salvador no IPEA e
+   `python etl/e_ievs.py` para calcular o IEVS exploratório a partir das saídas processadas de B e C.
+   Ambos aceitam `--sem-carga` para validar e gerar os CSVs e relatórios sem credenciais do Supabase.
 
 ### Banco (Supabase)
 
@@ -100,3 +103,5 @@ recebem o próximo número e nunca editam as já aplicadas.
 - `docs/etapas/`: instruções detalhadas de cada etapa
 - `docs/catalogo/CATALOGO.md`: catálogo de indicadores e fontes
 - `docs/relatorio/`: relatório comparativo dos bairros
+- `docs/relatorio/RELATORIO.md` e `RELATORIO.pdf`: versão consolidada para entrega
+- `docs/DEMO.md`: roteiro da demonstração do fluxo de dados e publicação
