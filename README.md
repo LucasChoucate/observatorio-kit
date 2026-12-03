@@ -22,9 +22,11 @@ Python (pandas) para ETL · Supabase (PostgreSQL) · React + Vite · Tailwind CS
 
 ## Como a equipe trabalha
 
-O projeto é feito em 5 etapas sequenciais (A → B → C → D → E). Cada integrante executa a sua etapa com ajuda de uma IA (Claude Code, Copilot, Cursor ou outra), que segue as regras de `AGENTS.md`. O estado do projeto fica sempre em `docs/PROGRESSO.md`.
+O projeto foi feito em 5 etapas sequenciais (A → B → C → D → E), uma por integrante. Cada etapa parte da
+`develop` atualizada, segue `docs/PADROES.md` e termina com o registro em `docs/PROGRESSO.md` e um Pull
+Request revisado pelo responsável da etapa seguinte.
 
-### Passo a passo para quem vai fazer a sua etapa
+### Passo a passo de cada etapa
 
 1. Confira em `docs/PROGRESSO.md` se a etapa anterior está `concluída` e se o PR dela foi mergeado na `develop`.
 2. Clone o repositório (se ainda não clonou) e atualize:
@@ -38,12 +40,9 @@ O projeto é feito em 5 etapas sequenciais (A → B → C → D → E). Cada int
    git config user.email
    ```
 4. Peça ao responsável da etapa A as chaves do Supabase **por mensagem privada** e crie `web/.env.local` e `etl/.env` a partir dos `.env.example`.
-5. Abra o projeto no VS Code com a sua IA e mande esta mensagem:
-
-   > Leia o AGENTS.md e siga as instruções. Sou [seu nome], responsável pela etapa [letra]. Verifique a etapa anterior, me mostre o plano da minha etapa e comece.
-
-6. Acompanhe, faça os passos humanos que a IA pedir (painéis do Supabase e da Vercel, downloads) e confira o resultado no navegador.
-7. No final a IA atualiza o `PROGRESSO.md` e abre o Pull Request. Avise a próxima pessoa: ela é quem revisa o seu PR.
+5. Crie a branch da etapa a partir da `develop` (nome sugerido em `docs/etapas/`), por exemplo `git checkout -b feature/etapa-b-renda-habitacao`.
+6. Siga `docs/etapas/ETAPA_X.md` e os critérios de aceite da etapa em `docs/PROGRESSO.md`, com commits pequenos no padrão de `docs/PADROES.md`. Os passos de painel (Supabase, Vercel) e os downloads das fontes oficiais estão descritos no arquivo da etapa.
+7. Ao terminar, rode `npm run lint`, `npm test` e `npm run build` em `web/` e os scripts de ETL da etapa (duas vezes, sem duplicar dados), atualize o `PROGRESSO.md` (critérios e registro de passagem), faça push e abra o Pull Request para a `develop`. A próxima pessoa revisa o seu PR.
 8. Publicação no site: a etapa A abre o PR `develop → main` logo depois do merge. Nas etapas B, C e D isso é opcional (dá para juntar etapas), e a etapa E faz a publicação final. Ver `docs/PADROES.md`, seção 4.
 
 ### Enquanto não chega a sua vez
