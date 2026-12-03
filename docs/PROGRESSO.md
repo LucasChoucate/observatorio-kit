@@ -2,7 +2,7 @@
 
 > **Etapa atual: E** (concluída com pendências externas; responsável: Ícaro Yan Rosário da Silva)
 
-Este arquivo é a memória compartilhada da equipe. A IA de cada integrante lê este arquivo para saber onde o projeto está e o atualiza ao terminar a etapa. Não apague registros de etapas anteriores.
+Este arquivo é a memória compartilhada da equipe. Cada integrante lê este arquivo para saber onde o projeto está e o atualiza ao terminar a etapa. Não apague registros de etapas anteriores.
 
 ## Status
 
