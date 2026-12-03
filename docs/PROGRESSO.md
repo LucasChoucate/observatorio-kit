@@ -1,6 +1,6 @@
 # Progresso do projeto
 
-> **Etapa atual: E** (concluída com pendências externas; responsável: Ícaro Yan Rosário da Silva)
+> **Etapa atual: E** (concluída; falta a publicação final na `main`, a tag `v1.0.0` e a Release. Ver "Verificação final" no fim deste arquivo)
 
 Este arquivo é a memória compartilhada da equipe. Cada integrante lê este arquivo para saber onde o projeto está e o atualiza ao terminar a etapa. Não apague registros de etapas anteriores.
 
@@ -11,7 +11,7 @@ Este arquivo é a memória compartilhada da equipe. Cada integrante lê este arq
 | A | Fundação + demografia (Tela 1) | Lucas Choucate (@LucasChoucate) | concluída | `feature/etapa-a-fundacao` | [#1](https://github.com/LucasChoucate/observatorio-kit/pull/1) | 2026-11-20 |
 | B | Renda, escolaridade, habitação (Tela 2) | Yasmin Queiroz (@yasminqjs) | concluída | `feature/etapa-b-renda-habitacao` | [#9](https://github.com/LucasChoucate/observatorio-kit/pull/9) | 2026-11-22 |
 | C | Infraestrutura urbana + mapa (Tela 3) | Ramon Papes (@RamonPapes) | concluída | `feature/etapa-c-mapa-urbano` | [#10](https://github.com/LucasChoucate/observatorio-kit/pull/10) | 2026-11-27 |
-| D | Energia (Tela 4) | Rafael Cezimbra (@rafacezimbra) | concluída | `feature/etapa-d-energia` | | 2026-11-29 |
+| D | Energia (Tela 4) | Rafael Cezimbra (@rafacezimbra) | concluída | `feature/etapa-d-energia` | [#11](https://github.com/LucasChoucate/observatorio-kit/pull/11) | 2026-11-29 |
 | E | IPEA, metodologia, IEVS, fechamento (Tela 5) | Ícaro Yan Rosário da Silva (@icaro-cimatec) | concluída com pendências | `feature/etapa-e-metodologia-final` | [#12](https://github.com/LucasChoucate/observatorio-kit/pull/12) | 2026-12-02 |
 
 Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída com pendências`.
@@ -298,13 +298,13 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
 - [x] Revisão geral: cinco telas conferidas com dados reais em desktop e viewport móvel; sem overflow horizontal nem estado de erro; as 12 visualizações acima estão listadas
 - [x] Nenhuma chave `service_role` versionada; só há referências de configuração e valor de exemplo nos arquivos apropriados
 - [x] `npm run lint`, `npm test`, `npm run format:check` e `npm run build` aprovados localmente (99 testes)
-- [ ] CI verde no GitHub (PR #12 aberto; execução GitHub Actions aguardando aprovação e verificação Vercel bloqueada por autorização)
+- [x] CI verde no GitHub (PR #12 aprovado e mergeado; GitHub Actions verde na `develop`, commit `e006977`, e na `main`)
 - [x] Catálogo consolidado com 12 ou mais indicadores
 - [x] `docs/relatorio/00`, `08` e `09` escritos
 - [x] `RELATORIO.md` consolidado e `RELATORIO.pdf` gerado (11 páginas; capa com integrantes e papéis)
 - [x] `docs/DEMO.md` com o roteiro da demonstração
 - [x] README final completo; URL de produção e publicação final continuam condicionadas ao merge
-- [ ] Merge na `main`, Vercel atualizada, tag `v1.0.0` e Release criadas (aguardam revisão, merge e acesso ao GitHub/Vercel)
+- [ ] Merge na `main`, Vercel atualizada, tag `v1.0.0` e Release criadas (pendente: PR `develop → main`, conferência da URL pública, tag e Release; ver "Verificação final")
 
 ### Registro de passagem
 - **O que foi feito:**
@@ -333,3 +333,32 @@ Status possíveis: `não iniciada`, `em andamento`, `concluída`, `concluída co
   3. Em `web/`: `npm run lint`, `npm test`, `npm run format:check` e `npm run build`.
   4. Com credenciais autorizadas, carregar os ETLs duas vezes e conferir no Supabase quatro observações IVS em Salvador, três observações `sen_ievs` e um único registro `IEVS - cenários de sensibilidade` em `analises`.
   5. Iniciar o Vite com `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no ambiente local (ou criar `web/.env.local`, ignorado pelo Git), abrir as cinco telas em desktop e celular e confirmar selos de escala/ano, filtros da Tela 5 e os quatro cenários IEVS.
+
+---
+
+## Verificação final (2026-12-03)
+
+Conferência geral feita na `develop` (commit `e006977`) antes da publicação final, por Lucas Choucate.
+
+| Área | Resultado |
+|---|---|
+| Etapas | A a E mergeadas na `develop` (PRs #1, #9, #10, #11 e #12), cada uma aprovada por outro integrante e integrada com merge commit |
+| Frontend | `lint`, `format:check`, 99 testes e `build` aprovados; CI verde na `develop` e na `main` |
+| ETL | 11 scripts compilam; 9 CSVs em `data/processed/` e 8 relatórios em `docs/qualidade/` |
+| Banco (Supabase) | 177 territórios (2 bairros, 172 setores censitários, Salvador, Bahia e Brasil); 37 indicadores (12 observados, 21 derivados, 4 proxies), todos com metodologia e limitações; 1.367 observações |
+| Regra de escala | nenhuma observação da EPE ou do IPEA gravada em bairro; indicadores `_ba` só no território Bahia |
+| Visualizações | 12 (meta: 6) |
+| Documentação | catálogo com 37 indicadores (meta: 12); relatório 00 a 09, `RELATORIO.md` e `RELATORIO.pdf` (11 páginas); `DEMO.md`; README com a equipe |
+| Segurança | nenhuma chave nem arquivo `.env` em todo o histórico do Git; ruleset ativo em `main` e `develop` (PR com 1 aprovação, sem force push, sem exclusão) |
+
+Pendências da etapa E já resolvidas: o workflow do PR #12 foi aprovado e ficou verde, e o PR #12 foi revisado (Lucas Choucate) e mergeado na `develop`.
+
+Ajustes finais de documentação (branch `fix/ajustes-finais-documentacao`): seção "Como a equipe trabalha" do README reescrita com o fluxo de etapas, branches e PRs, e arquivos de configuração de ferramentas removidos da raiz.
+
+### Pendências para a entrega
+
+1. PR `develop → main` com `Closes #3 #4 #5 #6` na descrição. A `main` ainda está na publicação da etapa A (PR #7), então o site mostra as telas 2 a 5 como "Em construção".
+2. Conferir https://observatorio-kit.vercel.app em aba anônima: as 5 telas com dados, F5 em rota interna e versão de celular.
+3. Criar a tag `v1.0.0` e a Release no GitHub a partir da `main`.
+4. Marcar o último critério da etapa E.
+5. Opcional: marcar os checks `Frontend (lint, testes e build)` e `ETL (sintaxe Python)` como obrigatórios no ruleset; apagar as branches `feature/*` já mergeadas.
