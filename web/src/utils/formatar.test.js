@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   formatarCompacto,
   formatarData,
+  formatarDiferencaAbsoluta,
   formatarDiferencaPercentual,
   formatarNumero,
   formatarPercentual,
@@ -9,6 +10,7 @@ import {
   rotuloClassificacao,
   rotuloEscala,
   siglaInstituicao,
+  unidadeNoValor,
   VAZIO,
 } from './formatar';
 
@@ -47,6 +49,28 @@ describe('formatarDiferencaPercentual', () => {
   });
 });
 
+describe('formatarDiferencaAbsoluta', () => {
+  it('inclui o sinal e sufixo p.p. para percentuais', () => {
+    expect(formatarDiferencaAbsoluta(1.72, '%')).toBe('+1,7 p.p.');
+    expect(formatarDiferencaAbsoluta(-0.58, '%')).toBe('−0,6 p.p.');
+    expect(formatarDiferencaAbsoluta(0, '%')).toBe('0,0 p.p.');
+  });
+
+  it('prefixa R$ nas diferenças monetárias', () => {
+    expect(formatarDiferencaAbsoluta(-280.38, 'R$')).toBe('−R$ 280,38');
+    expect(formatarDiferencaAbsoluta(0, 'R$')).toBe('R$ 0,00');
+  });
+
+  it('formata contagens absolutas sem p.p.', () => {
+    expect(formatarDiferencaAbsoluta(14235, 'pessoas')).toBe('+14.235');
+    expect(formatarDiferencaAbsoluta(-6110, 'domicílios')).toBe('−6.110');
+  });
+
+  it('mostra traço quando valor é nulo', () => {
+    expect(formatarDiferencaAbsoluta(null, '%')).toBe(VAZIO);
+  });
+});
+
 describe('formatarValor', () => {
   it('escolhe as casas decimais pela unidade', () => {
     expect(formatarValor(38329, 'pessoas')).toBe('38.329');
@@ -54,7 +78,26 @@ describe('formatarValor', () => {
     expect(formatarValor(23425.5072, 'hab/km²')).toBe('23.426');
     expect(formatarValor(15.0367, '%')).toBe('15,0%');
     expect(formatarValor(1.6362, 'km²')).toBe('1,64');
+    expect(formatarValor(8048813.85, 'MWh')).toBe('8.048.814');
+    expect(formatarValor(6239343, 'unidades consumidoras')).toBe('6.239.343');
+    expect(formatarValor(108.83, 'kWh/mês')).toBe('108,83');
+    expect(formatarValor(54.26, 'pontos (0–100)')).toBe('54,3');
+    expect(formatarValor(0.35, 'índice (0–1)')).toBe('0,350');
     expect(formatarValor(1.23456, 'outra')).toBe('1,23');
+  });
+
+  it('prefixa R$ nos valores monetários e mantém o traço sem valor', () => {
+    expect(formatarValor(2035.87, 'R$')).toBe('R$ 2.035,87');
+    expect(formatarValor(1212, 'R$')).toBe('R$ 1.212,00');
+    expect(formatarValor(null, 'R$')).toBe(VAZIO);
+  });
+});
+
+describe('unidadeNoValor', () => {
+  it('indica as unidades que já vêm no valor formatado', () => {
+    expect(unidadeNoValor('%')).toBe(true);
+    expect(unidadeNoValor('R$')).toBe(true);
+    expect(unidadeNoValor('pessoas')).toBe(false);
   });
 });
 

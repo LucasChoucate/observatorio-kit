@@ -121,7 +121,7 @@ join fontes f on f.id = o.fonte_id;
    - composição etária: percentual por faixa (por exemplo 0 a 14, 15 a 64, 65 ou mais), derivado, se o arquivo de demografia por bairro existir;
    - `dem_densidade_hab_km2` (derivado) **somente se** houver área oficial do bairro; senão, registrar como pendência para a etapa C, que vai trabalhar com a malha.
 6. Gerar `data/processed/a_demografia.csv` e `docs/qualidade/a_demografia.md`.
-7. **Passo humano:** baixar o arquivo do IBGE se a IA não conseguir; preencher `etl/.env`; rodar o script; conferir no Supabase.
+7. **Passo humano:** baixar o arquivo do IBGE se o download pelo terminal não funcionar; preencher `etl/.env`; rodar o script; conferir no Supabase.
 
 ## Parte 5: Frontend base
 

@@ -43,7 +43,7 @@ insert into fontes (sigla, instituicao, titulo, url, data_acesso) values
     'IPEA_IVS',
     'Instituto de Pesquisa Econômica Aplicada (IPEA)',
     'Atlas da Vulnerabilidade Social (IVS)',
-    'http://ivs.ipea.gov.br/',
+    'https://ivs.ipea.gov.br/',
     '2026-11-20'
   ),
   (
@@ -57,3 +57,7 @@ on conflict (sigla) do update set
   instituicao = excluded.instituicao,
   titulo = excluded.titulo,
   url = excluded.url;
+
+update fontes
+set data_acesso = '2026-12-02'
+where sigla = 'IPEA_IVS';

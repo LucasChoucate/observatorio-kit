@@ -1,5 +1,10 @@
 // Montagem dos dados dos gráficos a partir das observações do Supabase. Funções puras.
-import { encontrarObservacao, paraNumero } from './calculos';
+import {
+  diferencaAbsoluta,
+  diferencaPercentual,
+  encontrarObservacao,
+  paraNumero,
+} from './calculos';
 
 /** Chave da série de um território nos dados do gráfico (prefixo evita chave só numérica). */
 export function chaveTerritorio(codigoIbge) {
@@ -40,4 +45,69 @@ export function montarDadosPorTerritorio(observacoes, indicadorCodigo, territori
       };
     })
     .filter((linha) => linha.valor !== null);
+}
+
+/**
+ * Monta série histórica anual para gráfico de linha: uma linha por ano (ordenada) e uma coluna por série.
+ * Valores ausentes permanecem `null` (nunca viram zero).
+ * @param {object[]} observacoes linhas de vw_observacoes
+ * @param {{chave: string, indicadorCodigo: string, codigoIbge: string}[]} definicoesSeries
+ * @returns {{ano: number, rotulo: string}[]}
+ */
+export function montarSerieTemporal(observacoes, definicoesSeries) {
+  const porAno = new Map();
+  for (const serie of definicoesSeries) {
+    for (const obs of observacoes) {
+      if (
+        obs.indicador_codigo !== serie.indicadorCodigo ||
+        String(obs.codigo_ibge) !== String(serie.codigoIbge)
+      ) {
+        continue;
+      }
+      const valor = paraNumero(obs.valor);
+      if (valor === null) continue;
+      const ano = Number(obs.ano);
+      if (!Number.isFinite(ano)) continue;
+      if (!porAno.has(ano)) {
+        porAno.set(ano, { ano, rotulo: String(ano) });
+      }
+      porAno.get(ano)[serie.chave] = valor;
+    }
+  }
+  const anosOrdenados = [...porAno.keys()].sort((a, b) => a - b);
+  return anosOrdenados.map((ano) => {
+    const registro = porAno.get(ano);
+    for (const serie of definicoesSeries) {
+      if (!(serie.chave in registro)) {
+        registro[serie.chave] = null;
+      }
+    }
+    return registro;
+  });
+}
+
+/**
+ * Resume o primeiro e o último ano disponíveis de um indicador em um território, com variação.
+ * Devolve `null` quando não há observações válidas.
+ */
+export function resumirSerieTemporal(observacoes, indicadorCodigo, codigoIbge) {
+  const validas = observacoes
+    .filter(
+      (obs) =>
+        obs.indicador_codigo === indicadorCodigo &&
+        String(obs.codigo_ibge) === String(codigoIbge) &&
+        paraNumero(obs.valor) !== null,
+    )
+    .sort((a, b) => a.ano - b.ano);
+
+  if (!validas.length) return null;
+  const inicial = validas[0];
+  const recente = validas[validas.length - 1];
+  return {
+    inicial,
+    recente,
+    anos: validas.length,
+    variacaoAbsoluta: diferencaAbsoluta(recente.valor, inicial.valor),
+    variacaoPercentual: diferencaPercentual(recente.valor, inicial.valor),
+  };
 }

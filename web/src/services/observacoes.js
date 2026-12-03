@@ -54,6 +54,33 @@ export async function buscarFontes() {
   return executar(cliente().from('fontes').select('*').order('sigla'));
 }
 
+/** Análises publicadas no Supabase, incluindo a sensibilidade do IEVS exploratório. */
+export async function buscarAnalises() {
+  return executar(cliente().from('analises').select('titulo, descricao').order('titulo'));
+}
+
+/** Metadados mínimos de observações, paginados para contornar o limite do PostgREST. */
+export async function buscarMetadadosObservacoes() {
+  const pagina = 1000;
+  const observacoes = [];
+  let inicio = 0;
+
+  while (true) {
+    const resultado = await executar(
+      cliente()
+        .from('vw_observacoes')
+        .select('indicador_codigo, ano, territorio_tipo, fonte_sigla')
+        .order('indicador_codigo')
+        .order('ano')
+        .order('territorio_id')
+        .range(inicio, inicio + pagina - 1),
+    );
+    observacoes.push(...resultado);
+    if (resultado.length < pagina) return observacoes;
+    inicio += pagina;
+  }
+}
+
 /** Territórios, opcionalmente de um tipo ('bairro', 'municipio', 'estado', ...). */
 export async function buscarTerritorios({ tipo } = {}) {
   let consulta = cliente().from('territorios').select('*');

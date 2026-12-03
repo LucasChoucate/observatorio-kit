@@ -6,7 +6,7 @@ Todas as etapas seguem estes padrões. Se alguma regra precisar mudar, a mudanç
 
 ```
 /
-├── AGENTS.md, CLAUDE.md, README.md
+├── README.md
 ├── .github/                    # template de PR e CI
 ├── docs/
 │   ├── REQUISITOS.md, PADROES.md, PROGRESSO.md

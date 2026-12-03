@@ -23,6 +23,26 @@ const CARDS_DEMOGRAFICOS = [
   'dem_idade_60_mais_pct',
   'dem_mulheres_pct',
 ];
+const CARDS_RENDIMENTO = [
+  'eco_rendimento_mediano_responsavel_rs',
+  'eco_rendimento_medio_responsavel_rs',
+];
+const CARDS_URBANOS = [
+  'urb_iluminacao_publica_pct',
+  'urb_via_pavimentada_pct',
+  'urb_calcada_pct',
+  'urb_bueiro_pct',
+  'urb_arborizacao_pct',
+  'urb_via_sem_veiculos_pct',
+];
+const CARDS_SOCIAIS_HABITACIONAIS = [
+  'soc_taxa_alfabetizacao_pct',
+  'hab_agua_rede_geral_pct',
+  'hab_esgoto_adequado_pct',
+  'hab_lixo_coletado_pct',
+  'hab_lixo_cacamba_pct',
+  'hab_sem_banheiro_exclusivo_pct',
+];
 const CONTAGENS = [
   { codigo: 'dem_populacao', rotulo: 'População' },
   { codigo: 'dem_domicilios', rotulo: 'Domicílios ocupados' },
@@ -37,7 +57,7 @@ const ROTULO_SALVADOR = 'Salvador (município)';
 async function carregarVisaoGeral() {
   const [bairros, observacoes] = await Promise.all([
     buscarTerritorios({ tipo: 'bairro' }),
-    buscarObservacoes({ dimensao: 'demografica', tiposTerritorio: ['bairro', 'municipio'] }),
+    buscarObservacoes({ tiposTerritorio: ['bairro', 'municipio'] }),
   ]);
   return { bairros, observacoes };
 }
@@ -46,9 +66,40 @@ function primeiraObservacao(observacoes, codigos) {
   return observacoes.find((obs) => codigos.includes(obs.indicador_codigo)) ?? null;
 }
 
-function SecaoBairro({ bairro, observacoes }) {
+/** Grupo de cards de um tema; some quando o bairro não tem nenhum indicador do grupo no banco. */
+function GrupoCards({ titulo, codigos, bairro, observacoes, gridCards, children }) {
+  const cards = codigos
+    .map((codigo) => ({
+      codigo,
+      obs: encontrarObservacao(observacoes, codigo, bairro.codigo_ibge),
+      ref: encontrarObservacao(observacoes, codigo, CODIGO_SALVADOR),
+    }))
+    .filter((item) => item.obs != null);
+  if (!cards.length) return null;
   return (
-    <section aria-labelledby={`bairro-${bairro.codigo_ibge}`} className="space-y-3">
+    <div className="space-y-2 pt-2">
+      <h3 className="text-sm font-semibold uppercase tracking-wider text-stone-500">{titulo}</h3>
+      <div className={gridCards}>
+        {cards.map(({ codigo, obs, ref }) => (
+          <CardIndicador
+            key={codigo}
+            observacao={obs}
+            referencia={ref}
+            rotuloReferencia={ROTULO_SALVADOR}
+          />
+        ))}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function SecaoBairro({ bairro, observacoes, duasColunas }) {
+  const gridCards = `grid gap-3 sm:grid-cols-2 ${duasColunas ? '2xl:grid-cols-3' : 'lg:grid-cols-3'}`;
+  const propsGrupo = { bairro, observacoes, gridCards };
+
+  return (
+    <section aria-labelledby={`bairro-${bairro.codigo_ibge}`} className="space-y-4">
       <h2
         id={`bairro-${bairro.codigo_ibge}`}
         className="flex items-center gap-2 text-lg font-semibold"
@@ -60,7 +111,7 @@ function SecaoBairro({ bairro, observacoes }) {
         />
         {bairro.nome}
       </h2>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={gridCards}>
         {CARDS_DEMOGRAFICOS.map((codigo) => (
           <CardIndicador
             key={codigo}
@@ -70,8 +121,37 @@ function SecaoBairro({ bairro, observacoes }) {
           />
         ))}
       </div>
-      {/* ETAPA B: acrescentar aqui os cards de rendimento e saneamento deste bairro. */}
-      {/* ETAPA C: acrescentar aqui os cards de infraestrutura urbana deste bairro. */}
+
+      {/* ETAPA B: rendimento do responsável, educação e saneamento básico do bairro */}
+      <GrupoCards
+        titulo="Rendimento do responsável pelo domicílio (Censo 2022)"
+        codigos={CARDS_RENDIMENTO}
+        {...propsGrupo}
+      >
+        <p className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
+          Rendimento nominal mensal só das pessoas responsáveis com rendimento, não a renda da
+          família nem por pessoa. A média é sensível a valores extremos; para comparar os bairros,
+          prefira a mediana. Baixa renda não comprova, sozinha, pobreza energética.
+        </p>
+      </GrupoCards>
+      <GrupoCards
+        titulo="Educação e saneamento básico (Censo 2022)"
+        codigos={CARDS_SOCIAIS_HABITACIONAIS}
+        {...propsGrupo}
+      />
+
+      {/* ETAPA C: infraestrutura urbana do entorno do bairro */}
+      <GrupoCards
+        titulo="Infraestrutura urbana do entorno (Censo 2022)"
+        codigos={CARDS_URBANOS}
+        {...propsGrupo}
+      >
+        <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs text-sky-900">
+          Percentual de domicílios cuja face de quadra tem cada item. Iluminação pública não mede a
+          continuidade nem a qualidade do fornecimento de energia nas casas. O mapa por setor
+          censitário está na tela Mapa de vulnerabilidade.
+        </p>
+      </GrupoCards>
     </section>
   );
 }
@@ -134,7 +214,12 @@ export default function VisaoGeral() {
 
         <div className={`grid gap-8 ${selecionados.length > 1 ? 'xl:grid-cols-2' : ''}`}>
           {selecionados.map((bairro) => (
-            <SecaoBairro key={bairro.codigo_ibge} bairro={bairro} observacoes={observacoes} />
+            <SecaoBairro
+              key={bairro.codigo_ibge}
+              bairro={bairro}
+              observacoes={observacoes}
+              duasColunas={selecionados.length > 1}
+            />
           ))}
         </div>
 

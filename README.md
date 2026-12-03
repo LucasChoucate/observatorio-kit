@@ -4,17 +4,17 @@ Aplicação web que integra dados públicos do IBGE (Censo 2022), do IPEA (Atlas
 
 Projeto integrador da UC Desenvolvimento Fullstack, SENAI CIMATEC, Prof. Celso Barreto (AV3).
 
-**Aplicação publicada:** https://observatorio-kit.vercel.app
+**URL de produção prevista:** https://observatorio-kit.vercel.app (o deploy final depende do PR `develop → main` da etapa E)
 
 ## Equipe
 
 | Etapa | Integrante | GitHub | Responsabilidade |
 |---|---|---|---|
 | A | Lucas Choucate | [@LucasChoucate](https://github.com/LucasChoucate) | Fundação do projeto (repositório, Supabase, React, Vercel), dados demográficos, Tela 1 |
-| B | [nome] | [@usuario] | Renda, escolaridade e habitação, Tela 2 (comparativo) |
-| C | [nome] | [@usuario] | Infraestrutura urbana, malha territorial, Tela 3 (mapa) |
-| D | [nome] | [@usuario] | Dados energéticos (EPE), proxies socioenergéticos, Tela 4 |
-| E | [nome] | [@usuario] | IPEA, Tela 5 (metodologia), IEVS, relatório e entrega final |
+| B | Yasmin Queiroz | [@yasminqjs](https://github.com/yasminqjs) | Renda, escolaridade e habitação, Tela 2 (comparativo) |
+| C | Ramon Papes | [@RamonPapes](https://github.com/RamonPapes) | Infraestrutura urbana, malha territorial, Tela 3 (mapa) |
+| D | Rafael Cezimbra | [@rafacezimbra](https://github.com/rafacezimbra) | Dados energéticos (EPE), proxies socioenergéticos, Tela 4 |
+| E | Ícaro Yan Rosário da Silva | [@icaro-cimatec](https://github.com/icaro-cimatec) | IPEA, Tela 5 (metodologia), IEVS, relatório e entrega final |
 
 ## Stack
 
@@ -22,9 +22,11 @@ Python (pandas) para ETL · Supabase (PostgreSQL) · React + Vite · Tailwind CS
 
 ## Como a equipe trabalha
 
-O projeto é feito em 5 etapas sequenciais (A → B → C → D → E). Cada integrante executa a sua etapa com ajuda de uma IA (Claude Code, Copilot, Cursor ou outra), que segue as regras de `AGENTS.md`. O estado do projeto fica sempre em `docs/PROGRESSO.md`.
+O projeto foi feito em 5 etapas sequenciais (A → B → C → D → E), uma por integrante. Cada etapa parte da
+`develop` atualizada, segue `docs/PADROES.md` e termina com o registro em `docs/PROGRESSO.md` e um Pull
+Request revisado pelo responsável da etapa seguinte.
 
-### Passo a passo para quem vai fazer a sua etapa
+### Passo a passo de cada etapa
 
 1. Confira em `docs/PROGRESSO.md` se a etapa anterior está `concluída` e se o PR dela foi mergeado na `develop`.
 2. Clone o repositório (se ainda não clonou) e atualize:
@@ -38,12 +40,9 @@ O projeto é feito em 5 etapas sequenciais (A → B → C → D → E). Cada int
    git config user.email
    ```
 4. Peça ao responsável da etapa A as chaves do Supabase **por mensagem privada** e crie `web/.env.local` e `etl/.env` a partir dos `.env.example`.
-5. Abra o projeto no VS Code com a sua IA e mande esta mensagem:
-
-   > Leia o AGENTS.md e siga as instruções. Sou [seu nome], responsável pela etapa [letra]. Verifique a etapa anterior, me mostre o plano da minha etapa e comece.
-
-6. Acompanhe, faça os passos humanos que a IA pedir (painéis do Supabase e da Vercel, downloads) e confira o resultado no navegador.
-7. No final a IA atualiza o `PROGRESSO.md` e abre o Pull Request. Avise a próxima pessoa: ela é quem revisa o seu PR.
+5. Crie a branch da etapa a partir da `develop` (nome sugerido em `docs/etapas/`), por exemplo `git checkout -b feature/etapa-b-renda-habitacao`.
+6. Siga `docs/etapas/ETAPA_X.md` e os critérios de aceite da etapa em `docs/PROGRESSO.md`, com commits pequenos no padrão de `docs/PADROES.md`. Os passos de painel (Supabase, Vercel) e os downloads das fontes oficiais estão descritos no arquivo da etapa.
+7. Ao terminar, rode `npm run lint`, `npm test` e `npm run build` em `web/` e os scripts de ETL da etapa (duas vezes, sem duplicar dados), atualize o `PROGRESSO.md` (critérios e registro de passagem), faça push e abra o Pull Request para a `develop`. A próxima pessoa revisa o seu PR.
 8. Publicação no site: a etapa A abre o PR `develop → main` logo depois do merge. Nas etapas B, C e D isso é opcional (dá para juntar etapas), e a etapa E faz a publicação final. Ver `docs/PADROES.md`, seção 4.
 
 ### Enquanto não chega a sua vez
@@ -83,6 +82,11 @@ cp etl/.env.example etl/.env    # preencha SUPABASE_URL e SUPABASE_SERVICE_ROLE_
    ```
    Saídas: `data/processed/a_demografia.csv` e `docs/qualidade/a_demografia.md`. O script pode ser
    rodado várias vezes sem duplicar dados (upsert).
+3. Etapa C: rode `python etl/c_malha.py` antes de `python etl/c_urbano.py`. O primeiro gera os
+   GeoJSON de `web/public/geo/` e cadastra os setores censitários, e o segundo grava os valores por setor.
+4. Etapa E: rode `python etl/e_ipea_ivs.py` para consultar o IVS municipal de Salvador no IPEA e
+   `python etl/e_ievs.py` para calcular o IEVS exploratório a partir das saídas processadas de B e C.
+   Ambos aceitam `--sem-carga` para validar e gerar os CSVs e relatórios sem credenciais do Supabase.
 
 ### Banco (Supabase)
 
@@ -98,3 +102,5 @@ recebem o próximo número e nunca editam as já aplicadas.
 - `docs/etapas/`: instruções detalhadas de cada etapa
 - `docs/catalogo/CATALOGO.md`: catálogo de indicadores e fontes
 - `docs/relatorio/`: relatório comparativo dos bairros
+- `docs/relatorio/RELATORIO.md` e `RELATORIO.pdf`: versão consolidada para entrega
+- `docs/DEMO.md`: roteiro da demonstração do fluxo de dados e publicação

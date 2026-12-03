@@ -1,0 +1,5 @@
+codigo_ibge,territorio,indicador_codigo,fonte_sigla,ano,valor,nota,arquivo_origem,variaveis_origem
+2927408,Salvador,soc_ivs,IPEA_IVS,2010,0.35,"Fonte: IPEA, IVS do Censo 2010; escala municipal (Salvador). Não representa os bairros do estudo.",https://ivs.ipea.gov.br/api/api/getgrid,ivs_c
+2927408,Salvador,soc_ivs_infraestrutura_urbana,IPEA_IVS,2010,0.426,"Fonte: IPEA, IVS do Censo 2010; escala municipal (Salvador). Não representa os bairros do estudo.",https://ivs.ipea.gov.br/api/api/getgrid,ivs_infraestrutura_urbana_c
+2927408,Salvador,soc_ivs_capital_humano,IPEA_IVS,2010,0.3,"Fonte: IPEA, IVS do Censo 2010; escala municipal (Salvador). Não representa os bairros do estudo.",https://ivs.ipea.gov.br/api/api/getgrid,ivs_capital_humano_c
+2927408,Salvador,soc_ivs_renda_trabalho,IPEA_IVS,2010,0.324,"Fonte: IPEA, IVS do Censo 2010; escala municipal (Salvador). Não representa os bairros do estudo.",https://ivs.ipea.gov.br/api/api/getgrid,ivs_renda_e_trabalho_c

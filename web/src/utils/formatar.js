@@ -28,6 +28,22 @@ export function formatarDiferencaPercentual(valor, casas = 1) {
   return `${sinal}${formatarPercentual(Math.abs(numero), casas)}`;
 }
 
+/** Diferença absoluta formatada com sinal (+ / −) e sufixo de pontos percentuais para %. */
+export function formatarDiferencaAbsoluta(valor, unidade, casas) {
+  const numero = paraNumero(valor);
+  if (numero === null) return VAZIO;
+  const sinal = numero > 0 ? '+' : numero < 0 ? '−' : '';
+  const casasDecimais = casas ?? (unidade === '%' ? 1 : (CASAS_POR_UNIDADE[unidade] ?? 0));
+  const formatado = formatarNumero(Math.abs(numero), casasDecimais);
+  if (unidade === '%') {
+    return `${sinal}${formatado} p.p.`;
+  }
+  if (unidade === 'R$') {
+    return `${sinal}R$ ${formatado}`;
+  }
+  return `${sinal}${formatado}`;
+}
+
 const CASAS_POR_UNIDADE = {
   '%': 1,
   pessoas: 0,
@@ -35,11 +51,29 @@ const CASAS_POR_UNIDADE = {
   'hab/km²': 0,
   'km²': 2,
   'moradores/domicílio': 1,
+  R$: 2,
+  MWh: 0,
+  'unidades consumidoras': 0,
+  'kWh/mês': 2,
+  'pontos (0–100)': 1,
+  'índice (0–1)': 3,
 };
 
-/** Formata o valor de um indicador conforme a unidade. Percentuais recebem o símbolo %. */
+/** Unidades que já aparecem dentro do valor formatado (%, R$) e não precisam de rótulo à parte. */
+export function unidadeNoValor(unidade) {
+  return unidade === '%' || unidade === 'R$';
+}
+
+/**
+ * Formata o valor de um indicador conforme a unidade. Percentuais recebem o símbolo % e
+ * valores monetários o prefixo R$.
+ */
 export function formatarValor(valor, unidade) {
   if (unidade === '%') return formatarPercentual(valor, CASAS_POR_UNIDADE['%']);
+  if (unidade === 'R$') {
+    const numero = formatarNumero(valor, CASAS_POR_UNIDADE.R$);
+    return numero === VAZIO ? VAZIO : `R$ ${numero}`;
+  }
   return formatarNumero(valor, CASAS_POR_UNIDADE[unidade] ?? 2);
 }
 
